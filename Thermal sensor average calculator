@@ -1,0 +1,20 @@
+readings = [22, 23, 22, 99, 24, 23, -50, 22]
+readings.sort()
+length = len(readings)
+length //= 2
+average = readings[length]
+total = 0
+count = 0
+for i in readings:
+    # used this range to consider what would be normal temperatures in a standard room even if they fluctuate a bit
+    if (average - 15) < i < (average + 15):
+        total += i
+        count += 1
+    else:
+        print(f"discarding the reading {i} since its an anomaly/outlier")
+if count == 0:
+    print("No valid readings were recorded.")
+else:
+    average = total / count
+    print(
+        f"The average temperature recorded over the period of time was {average} degrees.")
